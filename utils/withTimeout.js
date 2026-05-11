@@ -2,7 +2,6 @@ function withTimeout(promise, timeout) {
   if (!promise || typeof promise.then !== 'function') {
     return Promise.reject(new Error('Invalid promise provided'));
   }
-
   if (timeout <= 0) {
     return Promise.reject(new RangeError('Timeout must be greater than 0'));
   }
