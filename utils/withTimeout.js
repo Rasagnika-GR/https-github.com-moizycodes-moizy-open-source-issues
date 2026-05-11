@@ -1,14 +1,11 @@
 function withTimeout(promise, timeout) {
-  // Validate promise
   if (!promise || typeof promise.then !== 'function') {
     return Promise.reject(new Error('Invalid promise provided'));
   }
 
-  // Validate timeout
   if (timeout <= 0) {
     return Promise.reject(new RangeError('Timeout must be greater than 0'));
   }
-
   let timerId;
 
   const timeoutPromise = new Promise((_, reject) => {
@@ -22,5 +19,4 @@ function withTimeout(promise, timeout) {
       clearTimeout(timerId);
     });
 }
-
 export { withTimeout };
